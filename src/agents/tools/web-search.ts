@@ -442,6 +442,49 @@ function freshnessToPerplexityRecency(freshness: string | undefined): string | u
   return map[freshness] ?? undefined;
 }
 
+// Brave API uses non-standard language codes in some cases.
+// Normalize common mistakes LLMs make when calling the tool.
+const BRAVE_SEARCH_LANG_MAP: Record<string, string> = {
+  ja: "jp", // Brave uses "jp" not "ja" for Japanese
+};
+
+const BRAVE_UI_LANG_MAP: Record<string, string> = {
+  ja: "ja-JP",
+  en: "en-US",
+  de: "de-DE",
+  fr: "fr-FR",
+  es: "es-ES",
+  it: "it-IT",
+  ko: "ko-KR",
+  nl: "nl-NL",
+  pl: "pl-PL",
+  pt: "pt-BR",
+  ru: "ru-RU",
+  sv: "sv-SE",
+  tr: "tr-TR",
+  da: "da-DK",
+  fi: "fi-FI",
+  el: "el-GR",
+  no: "no-NO",
+  zh: "zh-CN",
+};
+
+function normalizeBraveSearchLang(lang: string | undefined): string | undefined {
+  if (!lang) {
+    return undefined;
+  }
+  const trimmed = lang.trim().toLowerCase();
+  return BRAVE_SEARCH_LANG_MAP[trimmed] ?? trimmed;
+}
+
+function normalizeBraveUiLang(lang: string | undefined): string | undefined {
+  if (!lang) {
+    return undefined;
+  }
+  const trimmed = lang.trim().toLowerCase();
+  return BRAVE_UI_LANG_MAP[trimmed] ?? trimmed;
+}
+
 function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
@@ -669,11 +712,13 @@ async function runWebSearch(params: {
   if (params.country) {
     url.searchParams.set("country", params.country);
   }
-  if (params.search_lang) {
-    url.searchParams.set("search_lang", params.search_lang);
+  const normalizedSearchLang = normalizeBraveSearchLang(params.search_lang);
+  if (normalizedSearchLang) {
+    url.searchParams.set("search_lang", normalizedSearchLang);
   }
-  if (params.ui_lang) {
-    url.searchParams.set("ui_lang", params.ui_lang);
+  const normalizedUiLang = normalizeBraveUiLang(params.ui_lang);
+  if (normalizedUiLang) {
+    url.searchParams.set("ui_lang", normalizedUiLang);
   }
   if (params.freshness) {
     url.searchParams.set("freshness", params.freshness);

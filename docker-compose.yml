@@ -8,12 +8,20 @@ services:
       CLAUDE_AI_SESSION_KEY: ${CLAUDE_AI_SESSION_KEY}
       CLAUDE_WEB_SESSION_KEY: ${CLAUDE_WEB_SESSION_KEY}
       CLAUDE_WEB_COOKIE: ${CLAUDE_WEB_COOKIE}
+      BRAVE_API_KEY: ${BRAVE_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OLLAMA_API_BASE_URL: ${OLLAMA_API_BASE_URL:-}
+      CF_ACCESS_CLIENT_ID: ${CF_ACCESS_CLIENT_ID:-}
+      CF_ACCESS_CLIENT_SECRET: ${CF_ACCESS_CLIENT_SECRET:-}
+      GOG_KEYRING_PASSWORD: ${GOG_KEYRING_PASSWORD:-openclaw}
+      GOG_ACCOUNT: ken.furuta@37design.co.jp
+      XDG_CONFIG_HOME: /home/node/.openclaw/xdg-config
+      PATH: /home/node/.openclaw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
       - ${OPENCLAW_WORKSPACE_DIR}:/home/node/.openclaw/workspace
-    ports:
-      - "${OPENCLAW_GATEWAY_PORT:-18789}:18789"
-      - "${OPENCLAW_BRIDGE_PORT:-18790}:18790"
+      - ${OPENCLAW_CONFIG_DIR}/.summarize:/home/node/.summarize
+    network_mode: host
     init: true
     restart: unless-stopped
     command:

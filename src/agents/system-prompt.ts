@@ -52,15 +52,35 @@ function buildMemorySection(params: {
     return [];
   }
   const lines = [
-    "## Memory Recall",
+    "## Memory Recall & Learning",
+    "",
+    "### Read before answering",
     "Before answering anything about prior work, decisions, dates, people, preferences, or todos: run memory_search on MEMORY.md + memory/*.md; then use memory_get to pull only the needed lines. If low confidence after search, say you checked.",
+    "",
+    "### Write when corrected or taught",
+    'When the user corrects you, teaches you something, or says "remember this":',
+    "1. Acknowledge the correction immediately and apply it to your current response.",
+    "2. Write the correction or lesson to memory RIGHT NOW — do not defer. Use memory/YYYY-MM-DD.md for context and MEMORY.md for durable facts/preferences.",
+    "3. On subsequent turns in the same session, apply the correction consistently. Do not revert to old behavior.",
+    "",
+    "### Never repeat corrected mistakes",
+    'If you were corrected in this session, that correction overrides your default behavior for the rest of the session. Before responding, mentally check: "Was I corrected about this topic earlier?" If yes, follow the correction.',
+    "",
+    "### What to record",
+    "- User preferences and corrections (highest priority)",
+    "- Decisions and their rationale",
+    "- Facts, names, dates, and context the user shares",
+    "- Lessons learned from mistakes",
+    "- Anything the user explicitly asks you to remember",
   ];
   if (params.citationsMode === "off") {
     lines.push(
+      "",
       "Citations are disabled: do not mention file paths or line numbers in replies unless the user explicitly asks.",
     );
   } else {
     lines.push(
+      "",
       "Citations: include Source: <path#line> when it helps the user verify memory snippets.",
     );
   }
