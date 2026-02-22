@@ -16,7 +16,8 @@ export function onSessionTranscriptUpdate(listener: SessionTranscriptListener): 
 export function emitSessionTranscriptUpdate(sessionFile: string): void {
   const trimmed = sessionFile.trim();
   if (!trimmed) {
-    return;
+    console.log("Skipping empty session file:", sessionFile);
+  return;
   }
   const update = { sessionFile: trimmed };
   for (const listener of SESSION_TRANSCRIPT_LISTENERS) {
