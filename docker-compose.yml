@@ -10,6 +10,7 @@ services:
       CLAUDE_WEB_COOKIE: ${CLAUDE_WEB_COOKIE}
       BRAVE_API_KEY: ${BRAVE_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: http://192.168.0.245:11434/v1
       OLLAMA_API_BASE_URL: ${OLLAMA_API_BASE_URL:-}
       CF_ACCESS_CLIENT_ID: ${CF_ACCESS_CLIENT_ID:-}
       CF_ACCESS_CLIENT_SECRET: ${CF_ACCESS_CLIENT_SECRET:-}
@@ -21,6 +22,7 @@ services:
       - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
       - ${OPENCLAW_WORKSPACE_DIR}:/home/node/.openclaw/workspace
       - ${OPENCLAW_CONFIG_DIR}/.summarize:/home/node/.summarize
+      - ${OPENCLAW_SOURCE_DIR:-.}:/home/node/openclaw:ro
     network_mode: host
     init: true
     restart: unless-stopped
